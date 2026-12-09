@@ -1,5 +1,8 @@
 package com.suizo.video;
 
+import java.io.File;
+import java.security.NoSuchAlgorithmException;
+import java.util.Arrays;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -18,13 +21,24 @@ public class ProducerMain {
 
 
 
-        if (config.directories.isEmpty() || config.directories.size() != config.producerThreads) {
-            System.err.println("Error: Directory count must match producer threads.");
+        if (config.directories.isEmpty()) {
+            System.err.println("Error: No video directory specified in config.");
             return;
         }
 
 
-        System.out.println("Starting Producers: " + config.producerThreads + " threads.");
+        String dirPath = config.directories.get(0);
+        File folder = new File(dirPath);
+        File[] videoFiles = folder.listFiles((dir, name) -> name.toLowerCase().endsWith(".mp4"));
+
+        if (videoFiles == null || videoFiles.length == 0) {
+            System.err.println("No .mp4 files found in: " + folder.getAbsolutePath());
+            return;
+        }
+
+        Arrays.sort(videoFiles, (a, b) -> a.getName().compareTo(b.getName()));
+
+        System.out.println("Starting Producers: " + config.producerThreads + " threads for " + videoFiles.length + " videos.");
 
 
 
@@ -37,8 +51,26 @@ public class ProducerMain {
 
         // 3. Assign Folders to Threads
 
-        for (String dirPath : config.directories) {
-            producerPool.submit(() -> client.processFolder(dirPath));
+        for (File video : videoFiles) {
+
+
+            producerPool.submit(() -> {
+
+                try {
+                    client.uploadVideo(video.getAbsolutePath());
+
+
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+
+                } catch (NoSuchAlgorithmException e) {
+                    throw new RuntimeException(e);
+
+                }
+
+            });
+
+
         }
 
         producerPool.shutdown();

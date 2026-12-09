@@ -1,11 +1,8 @@
-producer-threads=6
-consumer-threads=5
-max-queue-length=1000
+producer-threads=4
+consumer-threads=2
+max-queue-length=1
 Paste file directory here (separate with enter):
-/home/fifthnoelle/Documents/PS3 Pair/toupload/video1
-/home/fifthnoelle/Documents/PS3 Pair/toupload/video2
-/home/fifthnoelle/Documents/PS3 Pair/toupload/video8
-/home/fifthnoelle/Documents/PS3 Pair/toupload/video9
-/home/fifthnoelle/Documents/PS3 Pair/toupload/video6
-/home/fifthnoelle/Documents/PS3 Pair/toupload/video3
-
+/home/fifthnoelle/Videos/PS3-videos/folder1
+/home/fifthnoelle/Videos/PS3-videos/folder2
+/home/fifthnoelle/Videos/PS3-videos/folder3
+/home/fifthnoelle/Videos/PS3-videos/folder4
